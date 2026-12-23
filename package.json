@@ -1,0 +1,13 @@
+{
+  "name": "yordamchi-ai-bot",
+  "version": "1.0.0",
+  "description": "Telegram bot: xabarlarni Gemini API ga yuboradi (kompyuterda polling)",
+  "main": "polling.js",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file=.env polling.js"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  }
+}
