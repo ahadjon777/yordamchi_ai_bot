@@ -30,7 +30,7 @@ npx wrangler secret put GEMINI_API_KEY       # Google AI Studio kaliti
 npx wrangler secret put WEBHOOK_SECRET       # ixtiyoriy: istalgan tasodifiy satr
 ```
 
-Ixtiyoriy o'zgaruvchi: `GEMINI_MODEL` (standart: `gemini-2.5-flash`). Uni `wrangler.toml` ichida `[vars]` bo'limida yoki `wrangler secret put GEMINI_MODEL` orqali berish mumkin.
+Ixtiyoriy o'zgaruvchi: `GEMINI_MODEL` (standart: `gemini-3.5-flash-lite`). Uni `wrangler.toml` ichida `[vars]` bo'limida yoki `wrangler secret put GEMINI_MODEL` orqali berish mumkin.
 
 ## 3. Deploy qilish
 
