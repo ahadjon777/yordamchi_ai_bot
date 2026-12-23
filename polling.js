@@ -60,19 +60,31 @@ async function handleUpdate(update) {
 }
 
 async function askGemini(prompt) {
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": GEMINI_API_KEY,
-      },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-      }),
-    }
-  );
+  const MAX_ATTEMPTS = 4;
+  let res;
+
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": GEMINI_API_KEY,
+        },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+        }),
+      }
+    );
+
+    // 503 (yuqori talab) va 429 (limit) vaqtinchalik: kutib qayta urinamiz
+    const retryable = res.status === 503 || res.status === 429;
+    if (!retryable || attempt === MAX_ATTEMPTS) break;
+
+    console.warn(`Gemini ${res.status}, ${attempt}-urinish. Qayta urinilmoqda...`);
+    await sleep(2000 * attempt);
+  }
 
   if (!res.ok) {
     throw new Error(`Gemini ${res.status}: ${await res.text()}`);
